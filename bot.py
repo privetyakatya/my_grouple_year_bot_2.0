@@ -46,6 +46,10 @@ from aiogram.types import (
     Message,
 )
 from aiogram.utils.media_group import MediaGroupBuilder
+from aiogram.client.default import DefaultBotProperties
+# ============================================================
+# сама добавила!!
+# ============================================================
 
 import compute_stats
 import make_cards
@@ -72,9 +76,11 @@ logging.basicConfig(
 )
 log = logging.getLogger('yearbot')
 
-bot = Bot(BOT_TOKEN, default=ParseMode.HTML)
+bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
 dp = Dispatcher()
-
+# ============================================================
+# 79 строку bot = Bot(BOT_TOKEN, default=ParseMode.HTML) заменила на bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode="HTML"))
+# ============================================================
 
 # ============================================================
 # FSM STATES — two-step file collection
